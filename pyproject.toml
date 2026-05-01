@@ -1,0 +1,17 @@
+[project]
+name = "achievement-tracker"
+version = "1.0.0"
+description = "标准化成果追踪与展示系统 — CSV 维护，多格式简历自动生成"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    "jinja2>=3",
+]
+
+[project.optional-dependencies]
+basics = ["pyyaml>=6"]
+
+[tool.uv]
+dev-dependencies = []

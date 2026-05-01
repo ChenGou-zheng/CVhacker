@@ -1,0 +1,24 @@
+# 个人信息（不提交到 Git）
+achievements.csv
+basics.yaml
+
+# 生成产物
+*_简历_*.md
+*_简历_*.txt
+*_简历_*.tex
+
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.out
+*.pdf
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统
+.DS_Store
+Thumbs.db

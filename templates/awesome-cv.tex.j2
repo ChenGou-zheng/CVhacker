@@ -1,0 +1,80 @@
+%!TEX program = lualatex
+% ============================================================
+% 由 resume.yaml 自动生成 — 请勿手动编辑
+% 生成时间: {{ date }}
+% 场景: {{ scene.title }}
+% ============================================================
+\documentclass[11pt, a4paper]{awesome-cv}
+
+% ── 中文支持（需安装 FandolSong / Noto Serif CJK SC 字体） ──
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular}[
+  BoldFont=FandolSong-Bold,
+  ItalicFont=FandolKai-Regular,
+]
+\setCJKmonofont{FandolFang-Regular}
+
+% ── 颜色 ──
+\definecolor{awesome}{HTML}{2E4057}
+\definecolor{awesome-emerald}{HTML}{00A388}
+\definecolor{awesome-skyblue}{HTML}{0395DE}
+\definecolor{awesome-red}{HTML}{DC3522}
+\definecolor{awesome-pink}{HTML}{EF4089}
+\definecolor{awesome-orange}{HTML}{FF6138}
+\definecolor{awesome-nephritis}{HTML}{27AE60}
+\definecolor{awesome-concrete}{HTML}{95A5A6}
+
+% ── 超链接 ──
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={ {{ scene.title }} },
+  pdfauthor={ {{ basics.name }} },
+  colorlinks=true,
+  linkcolor=awesome-skyblue,
+  urlcolor=awesome-skyblue,
+}
+
+% ── 页眉 / 个人信息 ──
+\name{ {{ basics.name }} }{}
+\position{本科生{\enskip\cdotp\enskip}{{ basics.school }}{% if basics.college %}{\enskip\cdotp\enskip}{{ basics.college }}{% endif %}}
+\address{广东深圳}
+{% if basics.email -%}
+\email{ {{ basics.email }} }
+{% endif -%}
+{% if basics.phone -%}
+\mobile{ {{ basics.phone }} }
+{% endif %}
+
+\begin{document}
+
+\makecvheader
+
+{% for category, items in groups.items() -%}
+\cvsection{ {{ category }} }
+
+{% for item in items -%}
+{%- if item.description -%}
+\cventry
+  { {{ item.date }} }
+  { {{ item.title }}{% if item.rank %} · {{ item.rank }}{% endif %} }
+  { {{ item.organization }} }
+  { {{ item.level }} }
+  {}{}
+\vspace{-2mm}
+\begin{cvitems}
+  \item { {{ item.description }} }
+\end{cvitems}
+{%- else -%}
+\cventry
+  { {{ item.date }} }
+  { {{ item.title }}{% if item.rank %} · {{ item.rank }}{% endif %} }
+  { {{ item.organization }} }
+  { {{ item.level }} }
+  {}{}
+{%- endif %}
+
+{% endfor %}
+{% endfor %}
+
+\end{document}

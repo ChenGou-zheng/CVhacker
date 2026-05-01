@@ -1,0 +1,16 @@
+# {{ scene.title }}
+*生成时间：{{ date }} | 共 {{ total_count }} 条*
+
+{% for category, items in groups.items() -%}
+
+## {{ category }}
+
+{% for item in items -%}
+- **{{ item.title }}**{% if item.rank %} [{{ item.rank }}]{% endif %}{% if item.level %} · {{ item.level }}{% endif %}
+  {{ item.date }} | {{ item.organization }}{% if item.role %} | {{ item.role }}{% endif %}
+  {%- if item.description %}
+  {{ item.description }}
+  {%- endif %}
+
+{% endfor -%}
+{% endfor -%}
